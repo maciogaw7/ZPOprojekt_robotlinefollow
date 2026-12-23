@@ -1,0 +1,38 @@
+
+name: LineFollower CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Instalacja Arduino AVR
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Kompilacja Arduino UNO
+        run: |
+          arduino-cli compile \
+            --fqbn arduino:avr:uno \
+            --output-dir build \
+            LineFollower
+
+      - name: Zapis artefaktow
+        uses: actions/upload-artifact@v4
+        with:
+          name: LineFollower-firmware
+          path: build/
