@@ -1,0 +1,11 @@
+build/
+release/
+.pio/
+.vscode/
+
+*.exe
+*.hex
+*.elf
+*.o
+*.zip
+*.bin
